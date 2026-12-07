@@ -53,11 +53,11 @@
       ],
       "baseline": {
         "ref": "master",
-        "commit": "f04b8c1aad240c196fd6ddb330324b5bde46ebbb",
+        "commit": "5e79a89ac34f7f9448fdfd47f752d5d3a335eaeb",
         "files": {
-          "Dockerfile": "8a19adc242a517d819a99bcb4243b1afc37afc3ff24e7df55e2b0f3963c47fe0",
-          "entrypoint.sh": "b0528fd22f882e4b68a14befbcf198837cb2d4a3ed34671d76645d0b3a601210",
-          "docker-compose.yml": "f8b7eb1f1837661bf82ef34e23d4ec0fe97798bfd610abc316e2ba935e36b072"
+          "Dockerfile": "21b48ea5883333094cc35ddcf1300a4fd6d7a5e02d4cb88b55663e7aa48a085f",
+          "entrypoint.sh": "8e3e59ceeca44aea7c96447a252a0d9d86695817c3768bb8538f9a055e059032",
+          "docker-compose.yml": "4ca8fb1aa603e79f37782c1e6b89234e3d66fb42f3e40a119c9c469af8306609"
         }
       }
     },

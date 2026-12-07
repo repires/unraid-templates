@@ -4,7 +4,17 @@ services:
     container_name: rclone-manager
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "8080:8080"
+    environment:
+      PUID: "99"
+      PGID: "100"
+      # Folder the file browser opens as Home. Use this rather than mounting a share at
+      # /home/rclone-manager, whose files the image re-owns at start.
+      HOME: /mnt/user
+      # Keep rclone's cache in the data folder instead of $HOME/.cache.
+      XDG_CACHE_HOME: /data/cache
+      # Recommended: RCLONE_MANAGER_SECRET, and RCLONE_MANAGER_USER with RCLONE_MANAGER_PASS.
     volumes:
-      - /mnt/user/appdata/rclone-manager/data:/app/data
-      - /mnt/user:/data:rw
+      - /mnt/user/appdata/rclone-manager/config:/config
+      - /mnt/user/appdata/rclone-manager/data:/data
+      - /mnt/user:/mnt/user

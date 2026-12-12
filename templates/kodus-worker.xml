@@ -38,6 +38,8 @@ Keep every shared secret and URL identical in kodus-api, kodus-worker, kodus-web
     <Variable><Value>production</Value><Name>API_NODE_ENV</Name><Mode/></Variable>
     <Variable><Value>0.0.0.0</Value><Name>API_HOST</Name><Mode/></Variable>
     <Variable><Value>3001</Value><Name>API_PORT</Name><Mode/></Variable>
+    <Variable><Value>3332</Value><Name>API_WEBHOOKS_PORT</Name><Mode/></Variable>
+    <Variable><Value>self-hosted</Value><Name>WEB_NODE_ENV</Name><Mode/></Variable>
     <Variable><Value>false</Value><Name>API_CLOUD_MODE</Name><Mode/></Variable>
     <Variable><Value>development</Value><Name>API_DATABASE_ENV</Name><Mode/></Variable>
     <Variable><Value>true</Value><Name>API_DATABASE_DISABLE_SSL</Name><Mode/></Variable>
@@ -108,6 +110,8 @@ Keep every shared secret and URL identical in kodus-api, kodus-worker, kodus-web
   <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="Must be a valid IANA zone. An empty TZ makes luxon produce an invalid local date and every cron fails bootstrap with 'You specified an invalid date'." Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
   <Config Name="API host" Target="API_HOST" Default="0.0.0.0" Mode="" Description="Bind address inside the container." Type="Variable" Display="advanced" Required="false" Mask="false">0.0.0.0</Config>
   <Config Name="API port (env)" Target="API_PORT" Default="3001" Mode="" Description="Required by the shared Kodus config validation in api, worker and webhooks. Keep 3001." Type="Variable" Display="always" Required="true" Mask="false">3001</Config>
+  <Config Name="Webhooks port (env)" Target="API_WEBHOOKS_PORT" Default="3332" Mode="" Description="Port of kodus-webhooks inside the kodus network. The API doctor check fails when unset." Type="Variable" Display="advanced" Required="false" Mask="false">3332</Config>
+  <Config Name="Web node env" Target="WEB_NODE_ENV" Default="self-hosted" Mode="" Description="Lets the API doctor verify the web app mode. Installer shared-env default." Type="Variable" Display="advanced" Required="false" Mask="false">self-hosted</Config>
   <Config Name="API node environment" Target="API_NODE_ENV" Default="production" Mode="" Description="Kodus runtime environment selector." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
   <Config Name="Database environment" Target="API_DATABASE_ENV" Default="development" Mode="" Description="Database environment selector (installer default)." Type="Variable" Display="advanced" Required="false" Mask="false">development</Config>
   <Config Name="Disable DB SSL" Target="API_DATABASE_DISABLE_SSL" Default="true" Mode="" Description="Local bundled databases have no TLS. Set false only for external TLS databases." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>

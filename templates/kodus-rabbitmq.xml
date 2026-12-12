@@ -11,6 +11,8 @@
   <Project>https://github.com/kodustech/kodus-ai</Project>
   <Overview>Kodus (3 of 7): RabbitMQ broker for Kodus (pre-built image bundling the delayed message exchange plugin; provisions the kodus-ai and kodus-ast virtual hosts). Required — the api, worker and webhooks services fail without it.
 
+Before first start, create rabbitmq.conf in the config folder below with the upstream image defaults (consumer_timeout = 7200000 is required) but replace disk_free_limit.relative = 1.20 with disk_free_limit.absolute = 2GB: the relative setting demands free disk above 1.2x total RAM, which a high-RAM host can never satisfy, leaving the broker in a permanent disk alarm that blocks all publishers.
+
 Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web. Create the shared network once in the Unraid terminal: docker network create kodus</Overview>
   <Category>AI: Productivity: Tools:Utilities;</Category>
   <WebUI></WebUI>
@@ -33,6 +35,11 @@ Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq
       <ContainerDir>/var/lib/rabbitmq</ContainerDir>
       <Mode>rw</Mode>
     </Volume>
+    <Volume>
+      <HostDir>/mnt/cache/appdata/kodus/rabbitmq.conf</HostDir>
+      <ContainerDir>/etc/rabbitmq/rabbitmq.conf</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
   </Data>
   <Environment>
     <Variable><Value>kodus</Value><Name>RABBITMQ_DEFAULT_USER</Name><Mode/></Variable>
@@ -41,6 +48,7 @@ Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq
   </Environment>
   <Labels/>
   <Config Name="AppData" Target="/var/lib/rabbitmq" Default="/mnt/cache/appdata/kodus/rabbitmq" Mode="rw" Description="RabbitMQ data directory on the cache pool." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus/rabbitmq</Config>
+  <Config Name="RabbitMQ config" Target="/etc/rabbitmq/rabbitmq.conf" Default="/mnt/cache/appdata/kodus/rabbitmq.conf" Mode="ro" Description="Upstream rabbitmq.conf with disk_free_limit.absolute = 2GB instead of relative 1.20 (see Overview). Create the file before first start." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus/rabbitmq.conf</Config>
   <Config Name="RabbitMQ user" Target="RABBITMQ_DEFAULT_USER" Default="kodus" Mode="" Description="Must match kodus-api/worker/webhooks." Type="Variable" Display="advanced" Required="false" Mask="false">kodus</Config>
   <Config Name="RabbitMQ password" Target="RABBITMQ_DEFAULT_PASS" Default="" Mode="" Description="openssl rand -hex 16. Must match kodus-api, kodus-worker, kodus-webhooks and the RabbitMQ URI there." Type="Variable" Display="always" Required="true" Mask="true"></Config>
 </Container>

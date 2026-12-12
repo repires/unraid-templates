@@ -64,10 +64,10 @@ Self-hosted personal AI assistant from the n8n team. Packaged as 6 templates wit
 <img src="icons/kodus.png" width="72" align="left" alt="Kodus">
 <a href="https://github.com/kodustech/kodus-ai#readme"><img src=".github/badges/badge-repo.svg" align="right" alt="Repository"></a>
 <a href="compose/kodus.compose.yaml"><img src=".github/badges/badge-compose.svg" align="right" alt="Docker compose"></a>
-<a href="templates/kodus-web.xml"><img src=".github/badges/badge-7templates.svg" align="right" alt="XML Templates"></a>
+<a href="templates/kodus-web.xml"><img src=".github/badges/badge-8templates.svg" align="right" alt="XML Templates"></a>
 
 **Kodus**<br>
-Open-source AI code review for GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo with your own LLM key. Packaged as 7 templates: `kodus-postgres`, `kodus-mongodb`, `kodus-rabbitmq`, `kodus-api`, `kodus-worker`, `kodus-webhooks`, and `kodus-web`.
+Open-source AI code review for GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo with your own LLM key. Packaged as 7 templates: `kodus-postgres`, `kodus-mongodb`, `kodus-rabbitmq`, `kodus-api`, `kodus-worker`, `kodus-webhooks`, and `kodus-web` — plus the optional `kodus-llm-proxy` shim for gateways such as 9Router that default to SSE streaming.
 
 <br clear="all">
 
@@ -181,6 +181,8 @@ Requires the `kodus` Docker network (`docker network create kodus`). Install the
 Before first start, create `init.sql` containing `CREATE EXTENSION IF NOT EXISTS vector;` in the Postgres init folder (`/mnt/cache/appdata/kodus/postgres-init/` by default). Fill every shared secret identically in `kodus-api`, `kodus-worker` and `kodus-webhooks` (database, MongoDB, RabbitMQ URI, JWT and crypto keys), set the public dashboard URL everywhere, and configure the LLM — either the env `openai_compatible` provider (works with a local gateway such as 9Router) or a provider in the UI under **AI providers**.
 
 For GitHub reviews, create a GitHub App with the permissions/events from the [Kodus GitHub App guide](https://docs.kodus.io/how_to_deploy/en/platforms/github/github_app), install it on your repositories, and put its credentials in the templates. Its webhook URL must be a public HTTPS URL reaching `kodus-webhooks` at `/github/webhook` (reverse-proxy `/github/webhook` location or a dedicated webhooks hostname). A LAN-only webhook URL never delivers, so reviews will not start.
+
+**9Router / SSE-default gateways:** Kodus omits the `stream` field on one-shot calls. Gateways that default to SSE when it is absent (9Router's Kiro handler does) fail every call with `Invalid JSON response`. Install the optional `kodus-llm-proxy` template (download [`kodus/llm-proxy.py`](kodus/llm-proxy.py) to its script path first), set its upstream to your 9Router (`http://100.96.174.46:20128` on Matrix), and point `API_LLM_BASE_URL` at `http://kodus-llm-proxy:20129/v1`. A 9Router combo such as `kodus-review` works well through the shim.
 </details>
 
 <details>

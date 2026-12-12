@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kodus-llm-proxy</Name>
+  <Repository>python:3.13-alpine</Repository>
+  <Registry>https://hub.docker.com/_/python</Registry>
+  <Network>kodus</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/repires/unraid-templates/issues</Support>
+  <Project>https://github.com/kodustech/kodus-ai</Project>
+  <Overview>Kodus (optional): LLM protocol shim for gateways that default to SSE streaming when the stream field is omitted (for example 9Router's Kiro handler). Kodus calls its OpenAI-compatible provider with generateText and omits stream; against such a gateway every model call fails with 'Invalid JSON response'. This shim injects stream=false when absent and passes everything else through unchanged.
+
+Only needed for gateways with that behaviour (9Router). Point API_LLM_BASE_URL in kodus-api/worker/webhooks at http://kodus-llm-proxy:20129/v1 and set Upstream base to your gateway (for Matrix + 9Router: http://100.96.174.46:20128).
+
+Before first start, download kodus/llm-proxy.py from this repository to the proxy script path below. No pip packages required (stdlib only).</Overview>
+  <Category>AI: Productivity: Tools:Utilities;</Category>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/repires/unraid-templates/main/templates/kodus-llm-proxy.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png</Icon>
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true --pids-limit=128 --memory=256m</ExtraParams>
+  <PostArgs>python3 /app/proxy.py</PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>The "kodus" Docker network (docker network create kodus). Optional eighth Kodus container.</Requires>
+  <Networking>
+    <Mode>kodus</Mode>
+    <Publish>
+      <Port>
+        <HostPort>20129</HostPort>
+        <ContainerPort>20129</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/cache/appdata/kodus-llm-proxy/proxy.py</HostDir>
+      <ContainerDir>/app/proxy.py</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable><Value>http://100.96.174.46:20128</Value><Name>UPSTREAM_BASE</Name><Mode/></Variable>
+    <Variable><Value>20129</Value><Name>PORT</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="Proxy port" Target="20129" Default="20129" Mode="tcp" Description="Internal shim port on the kodus network. Publish only to a tailnet/LAN bind if you need host access." Type="Port" Display="always" Required="true" Mask="false">20129</Config>
+  <Config Name="Proxy script" Target="/app/proxy.py" Default="/mnt/cache/appdata/kodus-llm-proxy/proxy.py" Mode="ro" Description="llm-proxy.py from this repository (kodus/llm-proxy.py). Download it here before first start." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus-llm-proxy/proxy.py</Config>
+  <Config Name="Upstream base URL" Target="UPSTREAM_BASE" Default="http://100.96.174.46:20128" Mode="" Description="Gateway base URL without path suffix handling: the shim forwards /v1/* to UPSTREAM_BASE/v1/*. For 9Router on Matrix: http://100.96.174.46:20128." Type="Variable" Display="always" Required="true" Mask="false">http://100.96.174.46:20128</Config>
+  <Config Name="Listen port (env)" Target="PORT" Default="20129" Mode="" Description="Port the shim listens on inside the container. Keep 20129." Type="Variable" Display="advanced" Required="false" Mask="false">20129</Config>
+</Container>

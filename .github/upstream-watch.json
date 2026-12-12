@@ -148,7 +148,8 @@
         "kodus-api",
         "kodus-worker",
         "kodus-webhooks",
-        "kodus-web"
+        "kodus-web",
+        "kodus-llm-proxy"
       ],
       "files": [
         "docker-compose.prod.yml",

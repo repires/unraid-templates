@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kodus-mongodb</Name>
+  <Repository>mongo:8.3.13</Repository>
+  <Registry>https://hub.docker.com/_/mongo</Registry>
+  <Network>kodus</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/repires/unraid-templates/issues</Support>
+  <Project>https://github.com/kodustech/kodus-ai</Project>
+  <Overview>Kodus (2 of 7): MongoDB for Kodus AI code review. Pinned to 8.3.13 exactly like upstream: floating mongo:8 tags have broken running installs, and 8.3.x does not start on kernels 6.19+ (pick 8.2.11 there instead).
+
+Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web. Create the shared network once in the Unraid terminal: docker network create kodus</Overview>
+  <Category>AI: Productivity: Tools:Utilities;</Category>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/repires/unraid-templates/main/templates/kodus-mongodb.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png</Icon>
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true --pids-limit=512 --memory=2g</ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>The "kodus" Docker network (docker network create kodus). Part of the Kodus stack: install all seven kodus-* templates.</Requires>
+  <Networking>
+    <Mode>kodus</Mode>
+    <Publish/>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/cache/appdata/kodus/mongodb</HostDir>
+      <ContainerDir>/data/db</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable><Value>kodusdev</Value><Name>MONGO_INITDB_ROOT_USERNAME</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>MONGO_INITDB_ROOT_PASSWORD</Name><Mode/></Variable>
+    <Variable><Value>kodus_db</Value><Name>MONGO_INITDB_DATABASE</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="AppData" Target="/data/db" Default="/mnt/cache/appdata/kodus/mongodb" Mode="rw" Description="MongoDB data directory on the cache pool." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus/mongodb</Config>
+  <Config Name="Root user" Target="MONGO_INITDB_ROOT_USERNAME" Default="kodusdev" Mode="" Description="Must match MongoDB user in kodus-api/worker/webhooks." Type="Variable" Display="advanced" Required="false" Mask="false">kodusdev</Config>
+  <Config Name="Root password" Target="MONGO_INITDB_ROOT_PASSWORD" Default="" Mode="" Description="openssl rand -hex 32. Must match kodus-api, kodus-worker and kodus-webhooks." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Database name" Target="MONGO_INITDB_DATABASE" Default="kodus_db" Mode="" Description="Must match in all app containers." Type="Variable" Display="advanced" Required="false" Mask="false">kodus_db</Config>
+</Container>

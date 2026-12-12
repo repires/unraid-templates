@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kodus-rabbitmq</Name>
+  <Repository>ghcr.io/kodustech/kodus-rabbitmq:4.2.2-kodus.1</Repository>
+  <Registry>https://github.com/kodustech/kodus-installer</Registry>
+  <Network>kodus</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/repires/unraid-templates/issues</Support>
+  <Project>https://github.com/kodustech/kodus-ai</Project>
+  <Overview>Kodus (3 of 7): RabbitMQ broker for Kodus (pre-built image bundling the delayed message exchange plugin; provisions the kodus-ai and kodus-ast virtual hosts). Required — the api, worker and webhooks services fail without it.
+
+Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web. Create the shared network once in the Unraid terminal: docker network create kodus</Overview>
+  <Category>AI: Productivity: Tools:Utilities;</Category>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/repires/unraid-templates/main/templates/kodus-rabbitmq.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png</Icon>
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true --pids-limit=512 --memory=1g --ulimit nofile=65536:65536</ExtraParams>
+  <PostArgs>/usr/local/bin/init-definitions.sh</PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>The "kodus" Docker network (docker network create kodus). Part of the Kodus stack: install all seven kodus-* templates.</Requires>
+  <Networking>
+    <Mode>kodus</Mode>
+    <Publish/>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/cache/appdata/kodus/rabbitmq</HostDir>
+      <ContainerDir>/var/lib/rabbitmq</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable><Value>kodus</Value><Name>RABBITMQ_DEFAULT_USER</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>RABBITMQ_DEFAULT_PASS</Name><Mode/></Variable>
+    <Variable><Value>-rabbit heartbeat 60</Value><Name>RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="AppData" Target="/var/lib/rabbitmq" Default="/mnt/cache/appdata/kodus/rabbitmq" Mode="rw" Description="RabbitMQ data directory on the cache pool." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus/rabbitmq</Config>
+  <Config Name="RabbitMQ user" Target="RABBITMQ_DEFAULT_USER" Default="kodus" Mode="" Description="Must match kodus-api/worker/webhooks." Type="Variable" Display="advanced" Required="false" Mask="false">kodus</Config>
+  <Config Name="RabbitMQ password" Target="RABBITMQ_DEFAULT_PASS" Default="" Mode="" Description="openssl rand -hex 16. Must match kodus-api, kodus-worker, kodus-webhooks and the RabbitMQ URI there." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+</Container>

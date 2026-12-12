@@ -61,6 +61,16 @@ Self-hosted personal AI assistant from the n8n team. Packaged as 6 templates wit
 
 <br clear="all">
 
+<img src="icons/kodus.png" width="72" align="left" alt="Kodus">
+<a href="https://github.com/kodustech/kodus-ai#readme"><img src=".github/badges/badge-repo.svg" align="right" alt="Repository"></a>
+<a href="compose/kodus.compose.yaml"><img src=".github/badges/badge-compose.svg" align="right" alt="Docker compose"></a>
+<a href="templates/kodus-web.xml"><img src=".github/badges/badge-7templates.svg" align="right" alt="XML Templates"></a>
+
+**Kodus**<br>
+Open-source AI code review for GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo with your own LLM key. Packaged as 7 templates: `kodus-postgres`, `kodus-mongodb`, `kodus-rabbitmq`, `kodus-api`, `kodus-worker`, `kodus-webhooks`, and `kodus-web`.
+
+<br clear="all">
+
 ---
 
 ### Media & Automation
@@ -154,6 +164,23 @@ Requires the `rakazo` Docker network (`docker network create rakazo`). Install t
 3. `rakazo-api`
 4. `rakazo-web`
 Access the interface on port `3000`.
+</details>
+
+<details>
+<summary><b>Kodus Stack Setup Details</b></summary>
+
+Requires the `kodus` Docker network (`docker network create kodus`). Install the seven templates in order:
+1. `kodus-postgres`
+2. `kodus-mongodb`
+3. `kodus-rabbitmq`
+4. `kodus-api`
+5. `kodus-worker`
+6. `kodus-webhooks`
+7. `kodus-web`
+
+Before first start, create `init.sql` containing `CREATE EXTENSION IF NOT EXISTS vector;` in the Postgres init folder (`/mnt/cache/appdata/kodus/postgres-init/` by default). Fill every shared secret identically in `kodus-api`, `kodus-worker` and `kodus-webhooks` (database, MongoDB, RabbitMQ URI, JWT and crypto keys), set the public dashboard URL everywhere, and configure the LLM — either the env `openai_compatible` provider (works with a local gateway such as 9Router) or a provider in the UI under **AI providers**.
+
+For GitHub reviews, create a GitHub App with the permissions/events from the [Kodus GitHub App guide](https://docs.kodus.io/how_to_deploy/en/platforms/github/github_app), install it on your repositories, and put its credentials in the templates. Its webhook URL must be a public HTTPS URL reaching `kodus-webhooks` at `/github/webhook` (reverse-proxy `/github/webhook` location or a dedicated webhooks hostname). A LAN-only webhook URL never delivers, so reviews will not start.
 </details>
 
 <details>

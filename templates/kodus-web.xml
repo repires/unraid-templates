@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kodus-web</Name>
+  <Repository>ghcr.io/kodustech/kodus-ai-web:latest</Repository>
+  <Registry>https://github.com/kodustech/kodus-ai/pkgs/container/kodus-ai-web</Registry>
+  <Network>kodus</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/repires/unraid-templates/issues</Support>
+  <Project>https://github.com/kodustech/kodus-ai</Project>
+  <Overview>Kodus (7 of 7): web dashboard for Kodus AI code review. Install last.
+
+Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web. Create the shared network once in the Unraid terminal: docker network create kodus
+
+Set Web frontend URL to the public HTTPS origin of this dashboard (reverse proxy) — the same value must be Web frontend URL in kodus-api/worker/webhooks. The web app talks to kodus-api inside the kodus network (WEB_HOSTNAME_API=localhost resolves to GLOBAL_API_CONTAINER_NAME); keep those defaults.
+
+First run: open the dashboard, create the first account, then connect your model under AI providers (or keep the env-configured model) and install the GitHub App from Repositories.</Overview>
+  <Category>AI: Productivity: Tools:Utilities;</Category>
+  <WebUI>http://[IP]:[PORT:3000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/repires/unraid-templates/main/templates/kodus-web.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png</Icon>
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true --pids-limit=512 --memory=2g</ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>All other kodus-* containers running first, on the "kodus" network. Part of the Kodus stack: install all seven kodus-* templates.</Requires>
+  <Networking>
+    <Mode>kodus</Mode>
+    <Publish>
+      <Port>
+        <HostPort>3000</HostPort>
+        <ContainerPort>3000</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+  </Data>
+  <Environment>
+    <Variable><Value>production</Value><Name>NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>self-hosted</Value><Name>WEB_NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>https://kodus.local.repires.com</Value><Name>NEXTAUTH_URL</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>NEXTAUTH_SECRET</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>WEB_NEXTAUTH_SECRET</Name><Mode/></Variable>
+    <Variable><Value>localhost</Value><Name>WEB_HOSTNAME_API</Name><Mode/></Variable>
+    <Variable><Value>3001</Value><Name>WEB_PORT_API</Name><Mode/></Variable>
+    <Variable><Value>3000</Value><Name>WEB_PORT</Name><Mode/></Variable>
+    <Variable><Value>https://kodus.local.repires.com</Value><Name>API_FRONTEND_URL</Name><Mode/></Variable>
+    <Variable><Value>kodus-api</Value><Name>GLOBAL_API_CONTAINER_NAME</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>GLOBAL_GITHUB_CLIENT_ID</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_GITHUB_CLIENT_SECRET</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>WEB_GITHUB_INSTALL_URL</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="WebUI port" Target="3000" Default="3000" Mode="tcp" Description="Host port for the Kodus dashboard. Put it behind an HTTPS reverse proxy." Type="Port" Display="always" Required="true" Mask="false">3000</Config>
+  <Config Name="Public web URL" Target="NEXTAUTH_URL" Default="https://kodus.local.repires.com" Mode="" Description="Public HTTPS URL of this dashboard, e.g. https://kodus.example.com. Must match Web frontend URL in the other app containers." Type="Variable" Display="always" Required="true" Mask="false">https://kodus.local.repires.com</Config>
+  <Config Name="NextAuth secret" Target="NEXTAUTH_SECRET" Default="" Mode="" Description="openssl rand -base64 32. Mirror it into Web NextAuth secret." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Web NextAuth secret" Target="WEB_NEXTAUTH_SECRET" Default="" Mode="" Description="Same value as NextAuth secret (installer mirror)." Type="Variable" Display="advanced" Required="true" Mask="true"></Config>
+  <Config Name="API container name" Target="GLOBAL_API_CONTAINER_NAME" Default="kodus-api" Mode="" Description="Domain-name resolution target for WEB_HOSTNAME_API=localhost. Keep kodus-api." Type="Variable" Display="advanced" Required="false" Mask="false">kodus-api</Config>
+  <Config Name="API hostname (web-internal)" Target="WEB_HOSTNAME_API" Default="localhost" Mode="" Description="Keep localhost: the web server resolves it to GLOBAL_API_CONTAINER_NAME inside the kodus network. Do not set a public HTTPS URL here." Type="Variable" Display="advanced" Required="false" Mask="false">localhost</Config>
+  <Config Name="API port (web-internal)" Target="WEB_PORT_API" Default="3001" Mode="" Description="Internal API port inside the kodus network." Type="Variable" Display="advanced" Required="false" Mask="false">3001</Config>
+  <Config Name="Frontend URL" Target="API_FRONTEND_URL" Default="https://kodus.local.repires.com" Mode="" Description="Same public dashboard URL as Public web URL." Type="Variable" Display="advanced" Required="false" Mask="false">https://kodus.local.repires.com</Config>
+  <Config Name="GitHub client ID" Target="GLOBAL_GITHUB_CLIENT_ID" Default="" Mode="" Description="GitHub App client ID, for GitHub sign-in. Must match kodus-api." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="GitHub client secret" Target="API_GITHUB_CLIENT_SECRET" Default="" Mode="" Description="GitHub App client secret. Must match kodus-api." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="GitHub install URL" Target="WEB_GITHUB_INSTALL_URL" Default="" Mode="" Description="https://github.com/apps/&lt;your-app-slug&gt;/installations/new — used by the Install button. Must match kodus-api." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>

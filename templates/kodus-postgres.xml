@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kodus-postgres</Name>
+  <Repository>pgvector/pgvector:pg16</Repository>
+  <Registry>https://hub.docker.com/r/pgvector/pgvector</Registry>
+  <Network>kodus</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/repires/unraid-templates/issues</Support>
+  <Project>https://github.com/kodustech/kodus-ai</Project>
+  <Overview>Kodus (1 of 7): PostgreSQL 16 with the pgvector extension for Kodus, the open-source AI code review for GitHub/GitLab/Bitbucket/Azure DevOps/Forgejo.
+
+Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web. Create the shared network once in the Unraid terminal: docker network create kodus
+
+Create the optional init file before first start so the vector extension exists: init.sql containing CREATE EXTENSION IF NOT EXISTS vector; in the Postgres init folder below.</Overview>
+  <Category>AI: Productivity: Tools:Utilities;</Category>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/repires/unraid-templates/main/templates/kodus-postgres.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png</Icon>
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true --pids-limit=512 --memory=2g</ExtraParams>
+  <PostArgs></PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>The "kodus" Docker network (docker network create kodus). Part of the Kodus stack: install all seven kodus-* templates.</Requires>
+  <Networking>
+    <Mode>kodus</Mode>
+    <Publish/>
+  </Networking>
+  <Data>
+    <Volume>
+      <HostDir>/mnt/cache/appdata/kodus/postgres</HostDir>
+      <ContainerDir>/var/lib/postgresql/data</ContainerDir>
+      <Mode>rw</Mode>
+    </Volume>
+    <Volume>
+      <HostDir>/mnt/cache/appdata/kodus/postgres-init</HostDir>
+      <ContainerDir>/docker-entrypoint-initdb.d</ContainerDir>
+      <Mode>ro</Mode>
+    </Volume>
+  </Data>
+  <Environment>
+    <Variable><Value>kodusdev</Value><Name>POSTGRES_USER</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>POSTGRES_PASSWORD</Name><Mode/></Variable>
+    <Variable><Value>kodus_db</Value><Name>POSTGRES_DB</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="AppData" Target="/var/lib/postgresql/data" Default="/mnt/cache/appdata/kodus/postgres" Mode="rw" Description="PostgreSQL data directory on the cache pool." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus/postgres</Config>
+  <Config Name="Init SQL folder" Target="/docker-entrypoint-initdb.d" Default="/mnt/cache/appdata/kodus/postgres-init" Mode="ro" Description="Folder holding init.sql with: CREATE EXTENSION IF NOT EXISTS vector; — only used on first init of an empty data directory." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/kodus/postgres-init</Config>
+  <Config Name="Database user" Target="POSTGRES_USER" Default="kodusdev" Mode="" Description="Must match Postgres user in kodus-api/worker/webhooks." Type="Variable" Display="advanced" Required="false" Mask="false">kodusdev</Config>
+  <Config Name="Database password" Target="POSTGRES_PASSWORD" Default="" Mode="" Description="openssl rand -hex 32. Must match kodus-api, kodus-worker and kodus-webhooks." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Database name" Target="POSTGRES_DB" Default="kodus_db" Mode="" Description="Must match in all app containers." Type="Variable" Display="advanced" Required="false" Mask="false">kodus_db</Config>
+</Container>

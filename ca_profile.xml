@@ -19,6 +19,8 @@ Unraid templates maintained by repires.
 
 **Nod**: a self-hosted personal AI assistant from the n8n team (https://nod.n8n.io), packaged for Unraid as six containers: database, Docker gateway, browser, workspace firewall, workspace sandbox and server. This is unofficial community packaging and is not affiliated with n8n GmbH. Images are built from upstream releases by GitHub Actions in this repository.
 
+**Kodus**: open-source AI code review for GitHub, GitLab, Bitbucket, Azure DevOps and Forgejo with your own LLM key (https://github.com/kodustech/kodus-ai), packaged for Unraid as seven containers: PostgreSQL, MongoDB, RabbitMQ, API, code-review worker, webhooks and web dashboard. GitHub App webhooks need a public HTTPS URL reaching the webhooks container.
+
 Support and bug reports: https://github.com/repires/unraid-templates/issues
   </Profile>
   <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icon.svg</Icon>

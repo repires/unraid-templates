@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>kodus-api</Name>
+  <Repository>ghcr.io/kodustech/kodus-ai-api:latest</Repository>
+  <Registry>https://github.com/kodustech/kodus-ai/pkgs/container/kodus-ai-api</Registry>
+  <Network>kodus</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/repires/unraid-templates/issues</Support>
+  <Project>https://github.com/kodustech/kodus-ai</Project>
+  <Overview>Kodus (4 of 7): API service for Kodus AI code review — authentication, organizations, integrations and review orchestration. Only this container runs database migrations.
+
+Install order for the Kodus stack: kodus-postgres, kodus-mongodb, kodus-rabbitmq, kodus-api, kodus-worker, kodus-webhooks, kodus-web. Create the shared network once in the Unraid terminal: docker network create kodus
+
+Keep every shared secret and URL identical in kodus-api, kodus-worker, kodus-webhooks (and kodus-web where present).
+
+LLM: set provider/model/base URL/key (for example a local 9Router OpenAI-compatible gateway), or configure a provider later in the Kodus UI under AI providers.
+
+GitHub: create a GitHub App (permissions and events in the Kodus docs, GitHub App page), install it on your repositories, and enter its App ID, client ID/secret and private key here. Its webhook URL must be a public HTTPS URL reaching kodus-webhooks at /github/webhook. Publish port 3001 only behind a reverse proxy or tailnet.</Overview>
+  <Category>AI: Productivity: Tools:Utilities;</Category>
+  <WebUI></WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/repires/unraid-templates/main/templates/kodus-api.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/repires/unraid-templates/main/icons/kodus.png</Icon>
+  <ExtraParams>--restart=unless-stopped --security-opt=no-new-privileges:true --pids-limit=1024 --memory=3g</ExtraParams>
+  <PostArgs>node dist/apps/api/main.js</PostArgs>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>kodus-postgres, kodus-mongodb and kodus-rabbitmq running first, on the "kodus" network. Part of the Kodus stack: install all seven kodus-* templates.</Requires>
+  <Networking>
+    <Mode>kodus</Mode>
+    <Publish>
+      <Port>
+        <HostPort>3001</HostPort>
+        <ContainerPort>3001</ContainerPort>
+        <Protocol>tcp</Protocol>
+      </Port>
+    </Publish>
+  </Networking>
+  <Data>
+  </Data>
+  <Environment>
+    <Variable><Value>production</Value><Name>ENV</Name><Mode/></Variable>
+    <Variable><Value>production</Value><Name>NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>production</Value><Name>API_NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>false</Value><Name>API_CLOUD_MODE</Name><Mode/></Variable>
+    <Variable><Value>development</Value><Name>API_DATABASE_ENV</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>API_DATABASE_DISABLE_SSL</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>RUN_MIGRATIONS</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>RUN_SEEDS</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>USE_LOCAL_DB</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>USE_LOCAL_RABBITMQ</Name><Mode/></Variable>
+    <Variable><Value>kodus-postgres</Value><Name>API_PG_DB_HOST</Name><Mode/></Variable>
+    <Variable><Value>5432</Value><Name>API_PG_DB_PORT</Name><Mode/></Variable>
+    <Variable><Value>kodusdev</Value><Name>API_PG_DB_USERNAME</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_PG_DB_PASSWORD</Name><Mode/></Variable>
+    <Variable><Value>kodus_db</Value><Name>API_PG_DB_DATABASE</Name><Mode/></Variable>
+    <Variable><Value>kodus-mongodb</Value><Name>API_MG_DB_HOST</Name><Mode/></Variable>
+    <Variable><Value>27017</Value><Name>API_MG_DB_PORT</Name><Mode/></Variable>
+    <Variable><Value>kodusdev</Value><Name>API_MG_DB_USERNAME</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_MG_DB_PASSWORD</Name><Mode/></Variable>
+    <Variable><Value>kodus_db</Value><Name>API_MG_DB_DATABASE</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>API_RABBITMQ_ENABLED</Name><Mode/></Variable>
+    <Variable><Value>kodus</Value><Name>RABBITMQ_DEFAULT_USER</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>RABBITMQ_DEFAULT_PASS</Name><Mode/></Variable>
+    <Variable><Value>kodus-rabbitmq</Value><Name>RABBITMQ_HOSTNAME</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_RABBITMQ_URI</Name><Mode/></Variable>
+    <Variable><Value>true</Value><Name>API_RABBITMQ_WAIT</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_JWT_SECRET</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_JWT_REFRESH_SECRET</Name><Mode/></Variable>
+    <Variable><Value>7d</Value><Name>API_JWT_REFRESH_EXPIRES_IN</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_CRYPTO_KEY</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>CODE_MANAGEMENT_SECRET</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>CODE_MANAGEMENT_WEBHOOK_TOKEN</Name><Mode/></Variable>
+    <Variable><Value>https://kodus.local.repires.com</Value><Name>API_FRONTEND_URL</Name><Mode/></Variable>
+    <Variable><Value>https://kodus.local.repires.com</Value><Name>API_USER_INVITE_BASE_URL</Name><Mode/></Variable>
+    <Variable><Value>openai_compatible</Value><Name>API_LLM_PROVIDER</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_LLM_PROVIDER_MODEL</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_LLM_BASE_URL</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_LLM_API_KEY</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_OPEN_AI_API_KEY</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_ALLOWED_PRIVATE_HOSTS</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_TRUST_JSON_SCHEMA_BASE_URLS</Name><Mode/></Variable>
+    <Variable><Value>local</Value><Name>SANDBOX_PROVIDER</Name><Mode/></Variable>
+    <Variable><Value>false</Value><Name>API_MCP_SERVER_ENABLED</Name><Mode/></Variable>
+    <Variable><Value>false</Value><Name>OBSERVABILITY_MONGO_ENABLED</Name><Mode/></Variable>
+    <Variable><Value>false</Value><Name>KODUS_TELEMETRY_DISABLED</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_GITHUB_APP_ID</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>GLOBAL_GITHUB_CLIENT_ID</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_GITHUB_CLIENT_SECRET</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>API_GITHUB_PRIVATE_KEY</Name><Mode/></Variable>
+    <Variable><Value></Value><Name>WEB_GITHUB_INSTALL_URL</Name><Mode/></Variable>
+    <Variable><Value>https://kodus-webhooks.repires.com/github/webhook</Value><Name>API_GITHUB_CODE_MANAGEMENT_WEBHOOK</Name><Mode/></Variable>
+    <Variable><Value>api</Value><Name>COMPONENT_TYPE</Name><Mode/></Variable>
+    <Variable><Value>0.0.0.0</Value><Name>API_HOST</Name><Mode/></Variable>
+    <Variable><Value>3001</Value><Name>API_PORT</Name><Mode/></Variable>
+    <Variable><Value>kodus-api</Value><Name>GLOBAL_API_CONTAINER_NAME</Name><Mode/></Variable>
+    <Variable><Value>https://kodus.local.repires.com</Value><Name>NEXTAUTH_URL</Name><Mode/></Variable>
+    <Variable><Value>https://kodus-api.local.repires.com</Value><Name>API_URL</Name><Mode/></Variable>
+  </Environment>
+  <Labels/>
+  <Config Name="API port" Target="3001" Default="3001" Mode="tcp" Description="Host port for the Kodus API. Put it behind a reverse proxy or tailnet bind; browsers normally use kodus-web." Type="Port" Display="always" Required="true" Mask="false">3001</Config>
+  <Config Name="Public API URL" Target="API_URL" Default="https://kodus-api.local.repires.com" Mode="" Description="Browser-reachable public API URL. Only required for SSO; keep the default otherwise." Type="Variable" Display="advanced" Required="false" Mask="false">https://kodus-api.local.repires.com</Config>
+  <Config Name="NextAuth URL" Target="NEXTAUTH_URL" Default="https://kodus.local.repires.com" Mode="" Description="Public URL of the web dashboard (same as Web frontend URL)." Type="Variable" Display="advanced" Required="false" Mask="false">https://kodus.local.repires.com</Config>
+  <Config Name="Postgres host" Target="API_PG_DB_HOST" Default="kodus-postgres" Mode="" Description="Container name of Kodus PostgreSQL (kodus-postgres template)." Type="Variable" Display="advanced" Required="false" Mask="false">kodus-postgres</Config>
+  <Config Name="Postgres port" Target="API_PG_DB_PORT" Default="5432" Mode="" Description="PostgreSQL port inside the kodus network." Type="Variable" Display="advanced" Required="false" Mask="false">5432</Config>
+  <Config Name="Postgres user" Target="API_PG_DB_USERNAME" Default="kodusdev" Mode="" Description="PostgreSQL username. Must match kodus-postgres." Type="Variable" Display="advanced" Required="false" Mask="false">kodusdev</Config>
+  <Config Name="Postgres password" Target="API_PG_DB_PASSWORD" Default="" Mode="" Description="openssl rand -hex 32. Must match kodus-postgres." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Postgres database" Target="API_PG_DB_DATABASE" Default="kodus_db" Mode="" Description="PostgreSQL database name. Must match kodus-postgres." Type="Variable" Display="advanced" Required="false" Mask="false">kodus_db</Config>
+  <Config Name="MongoDB host" Target="API_MG_DB_HOST" Default="kodus-mongodb" Mode="" Description="Container name of Kodus MongoDB (kodus-mongodb template)." Type="Variable" Display="advanced" Required="false" Mask="false">kodus-mongodb</Config>
+  <Config Name="MongoDB user" Target="API_MG_DB_USERNAME" Default="kodusdev" Mode="" Description="MongoDB root username. Must match kodus-mongodb." Type="Variable" Display="advanced" Required="false" Mask="false">kodusdev</Config>
+  <Config Name="MongoDB password" Target="API_MG_DB_PASSWORD" Default="" Mode="" Description="openssl rand -hex 32. Must match kodus-mongodb." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="MongoDB database" Target="API_MG_DB_DATABASE" Default="kodus_db" Mode="" Description="MongoDB database name. Must match kodus-mongodb." Type="Variable" Display="advanced" Required="false" Mask="false">kodus_db</Config>
+  <Config Name="RabbitMQ user" Target="RABBITMQ_DEFAULT_USER" Default="kodus" Mode="" Description="RabbitMQ username. Must match kodus-rabbitmq." Type="Variable" Display="advanced" Required="false" Mask="false">kodus</Config>
+  <Config Name="RabbitMQ password" Target="RABBITMQ_DEFAULT_PASS" Default="" Mode="" Description="openssl rand -hex 16. Must match kodus-rabbitmq and the password inside RabbitMQ URI." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="RabbitMQ hostname" Target="RABBITMQ_HOSTNAME" Default="kodus-rabbitmq" Mode="" Description="Container name of kodus-rabbitmq." Type="Variable" Display="advanced" Required="false" Mask="false">kodus-rabbitmq</Config>
+  <Config Name="RabbitMQ URI" Target="API_RABBITMQ_URI" Default="" Mode="" Description="amqp://kodus:&lt;RabbitMQ password&gt;@kodus-rabbitmq:5672/kodus-ai — replace &lt;RabbitMQ password&gt; with the same value as RabbitMQ password. The kodus-ai virtual host is required." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="JWT secret" Target="API_JWT_SECRET" Default="" Mode="" Description="openssl rand -base64 32. Must match in kodus-api, kodus-worker and kodus-webhooks." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="JWT refresh secret" Target="API_JWT_REFRESH_SECRET" Default="" Mode="" Description="openssl rand -base64 32. Must match in kodus-api, kodus-worker and kodus-webhooks." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Crypto key" Target="API_CRYPTO_KEY" Default="" Mode="" Description="openssl rand -hex 32. Encrypts stored credentials. Back it up; changing it loses saved integrations." Type="Variable" Display="always" Required="true" Mask="true"></Config>
+  <Config Name="Code management secret" Target="CODE_MANAGEMENT_SECRET" Default="" Mode="" Description="openssl rand -hex 32. Signs internal webhook calls. Must match in all app containers." Type="Variable" Display="advanced" Required="true" Mask="true"></Config>
+  <Config Name="Code management webhook token" Target="CODE_MANAGEMENT_WEBHOOK_TOKEN" Default="" Mode="" Description="openssl rand -base64 32 | tr -d '='. Must match in all app containers." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Web frontend URL" Target="API_FRONTEND_URL" Default="https://kodus.local.repires.com" Mode="" Description="Public URL of the kodus-web dashboard, e.g. https://kodus.example.com (change to your reverse-proxy URL)." Type="Variable" Display="always" Required="true" Mask="false">https://kodus.local.repires.com</Config>
+  <Config Name="User invite base URL" Target="API_USER_INVITE_BASE_URL" Default="https://kodus.local.repires.com" Mode="" Description="Same public dashboard URL. Used in invite and review-comment links." Type="Variable" Display="advanced" Required="false" Mask="false">https://kodus.local.repires.com</Config>
+  <Config Name="LLM provider type" Target="API_LLM_PROVIDER" Default="openai_compatible" Mode="" Description="Provider protocol for the env-configured model: openai, openai_compatible, anthropic, anthropic_compatible, google_gemini or google_vertex." Type="Variable" Display="always" Required="true" Mask="false">openai_compatible</Config>
+  <Config Name="LLM model" Target="API_LLM_PROVIDER_MODEL" Default="" Mode="" Description="Model ID served by the LLM endpoint, e.g. a 9Router combo name. Leave empty only if you will configure a provider in the Kodus UI under AI providers." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="LLM base URL" Target="API_LLM_BASE_URL" Default="" Mode="" Description="OpenAI-compatible endpoint, e.g. http://&lt;host&gt;:20128/v1 for a local 9Router gateway. Required for openai_compatible." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="LLM API key" Target="API_LLM_API_KEY" Default="" Mode="" Description="API key for the LLM endpoint above (a dedicated 9Router key named kodus works)." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="OpenAI API key (embeddings fallback)" Target="API_OPEN_AI_API_KEY" Default="" Mode="" Description="Fallback key for the platform embeddings model. Setting it to the same gateway key as the LLM key works with gateways that serve embeddings." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Allowed private LLM hosts" Target="API_ALLOWED_PRIVATE_HOSTS" Default="" Mode="" Description="Comma-separated private host[:port] the LLM base URL may reach over http, e.g. 100.96.174.46:20128 for a LAN/Tailscale gateway." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Trusted JSON-schema base URLs" Target="API_TRUST_JSON_SCHEMA_BASE_URLS" Default="" Mode="" Description="Comma-separated baseURL substrings trusted for native json_schema structured output. Leave empty unless your gateway serves schema-capable models." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="GitHub App ID" Target="API_GITHUB_APP_ID" Default="" Mode="" Description="App ID of your Kodus GitHub App (see Overview)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="GitHub client ID" Target="GLOBAL_GITHUB_CLIENT_ID" Default="" Mode="" Description="Client ID of the same GitHub App." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="GitHub client secret" Target="API_GITHUB_CLIENT_SECRET" Default="" Mode="" Description="Client secret generated in the GitHub App settings." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="GitHub App private key" Target="API_GITHUB_PRIVATE_KEY" Default="" Mode="" Description="PEM private key from the GitHub App, on one line with \n between lines." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="GitHub install URL" Target="WEB_GITHUB_INSTALL_URL" Default="" Mode="" Description="https://github.com/apps/&lt;your-app-slug&gt;/installations/new" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="GitHub webhook URL" Target="API_GITHUB_CODE_MANAGEMENT_WEBHOOK" Default="https://kodus-webhooks.repires.com/github/webhook" Mode="" Description="Public HTTPS URL that reaches kodus-webhooks /github/webhook. GitHub servers must be able to reach it; a LAN-only URL never delivers." Type="Variable" Display="always" Required="true" Mask="false">https://kodus-webhooks.repires.com/github/webhook</Config>
+  <Config Name="Sandbox provider" Target="SANDBOX_PROVIDER" Default="local" Mode="" Description="local parses repositories inside the worker container. e2b needs API_E2B_KEY (not set here)." Type="Variable" Display="advanced" Required="false" Mask="false">local</Config>
+  <Config Name="Anonymous telemetry" Target="KODUS_TELEMETRY_DISABLED" Default="false" Mode="" Description="true disables the daily anonymous heartbeat (aggregated counters only, no code)." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>

@@ -1,0 +1,97 @@
+services:
+  kodus-postgres:
+    image: pgvector/pgvector:pg16
+    container_name: kodus-postgres
+    restart: unless-stopped
+    networks: [kodus-net]
+    volumes:
+      - /mnt/cache/appdata/kodus/postgres:/var/lib/postgresql/data
+      - /mnt/cache/appdata/kodus/postgres-init:/docker-entrypoint-initdb.d:ro
+    environment:
+      - POSTGRES_USER=${API_PG_DB_USERNAME:-kodusdev}
+      - POSTGRES_PASSWORD=${API_PG_DB_PASSWORD:?set API_PG_DB_PASSWORD}
+      - POSTGRES_DB=${API_PG_DB_DATABASE:-kodus_db}
+
+  kodus-mongodb:
+    image: mongo:8.3.13
+    container_name: kodus-mongodb
+    restart: unless-stopped
+    networks: [kodus-net]
+    volumes:
+      - /mnt/cache/appdata/kodus/mongodb:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=${API_MG_DB_USERNAME:-kodusdev}
+      - MONGO_INITDB_ROOT_PASSWORD=${API_MG_DB_PASSWORD:?set API_MG_DB_PASSWORD}
+      - MONGO_INITDB_DATABASE=${API_MG_DB_DATABASE:-kodus_db}
+
+  kodus-rabbitmq:
+    image: ghcr.io/kodustech/kodus-rabbitmq:4.2.2-kodus.1
+    container_name: kodus-rabbitmq
+    hostname: kodus-rabbitmq
+    restart: unless-stopped
+    command: /usr/local/bin/init-definitions.sh
+    networks: [kodus-net]
+    volumes:
+      - /mnt/cache/appdata/kodus/rabbitmq:/var/lib/rabbitmq
+    environment:
+      - RABBITMQ_DEFAULT_USER=${RABBITMQ_DEFAULT_USER:-kodus}
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_DEFAULT_PASS:?set RABBITMQ_DEFAULT_PASS}
+
+  kodus-api:
+    image: ghcr.io/kodustech/kodus-ai-api:latest
+    container_name: kodus-api
+    restart: unless-stopped
+    command: node dist/apps/api/main.js
+    ports:
+      - "${API_PORT:-3001}:3001"
+    networks: [kodus-net]
+    depends_on: [kodus-postgres, kodus-mongodb, kodus-rabbitmq]
+    env_file: [.env]
+    environment:
+      - COMPONENT_TYPE=api
+      - RUN_MIGRATIONS=true
+
+  kodus-worker:
+    image: ghcr.io/kodustech/kodus-ai-worker:latest
+    container_name: kodus-worker
+    restart: unless-stopped
+    command: node dist/apps/worker/main.js
+    networks: [kodus-net]
+    depends_on: [kodus-postgres, kodus-mongodb, kodus-rabbitmq]
+    env_file: [.env]
+    environment:
+      - COMPONENT_TYPE=worker
+      - WORKER_ROLE=code-review
+      - RUN_MIGRATIONS=false
+
+  kodus-webhooks:
+    image: ghcr.io/kodustech/kodus-ai-webhook:latest
+    container_name: kodus-webhooks
+    restart: unless-stopped
+    command: node dist/apps/webhooks/main.js
+    ports:
+      - "${API_WEBHOOKS_PORT:-3332}:3332"
+    networks: [kodus-net]
+    depends_on: [kodus-postgres, kodus-mongodb, kodus-rabbitmq]
+    env_file: [.env]
+    environment:
+      - COMPONENT_TYPE=webhook
+      - RUN_MIGRATIONS=false
+
+  kodus-web:
+    image: ghcr.io/kodustech/kodus-ai-web:latest
+    container_name: kodus-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    networks: [kodus-net]
+    depends_on: [kodus-api]
+    env_file: [.env]
+    environment:
+      - NODE_ENV=production
+      - WEB_NODE_ENV=self-hosted
+
+networks:
+  kodus-net:
+    driver: bridge
+    name: kodus

@@ -137,6 +137,31 @@
           "infra/compose/Dockerfile": ""
         }
       }
+    },
+    "kodus": {
+      "repo": "kodustech/kodus-ai",
+      "ref": "branch",
+      "templates": [
+        "kodus-postgres",
+        "kodus-mongodb",
+        "kodus-rabbitmq",
+        "kodus-api",
+        "kodus-worker",
+        "kodus-webhooks",
+        "kodus-web"
+      ],
+      "files": [
+        "docker-compose.prod.yml",
+        ".env.schema"
+      ],
+      "baseline": {
+        "ref": "main",
+        "commit": "3819442562d4f101e96990eecf44545799429e13",
+        "files": {
+          "docker-compose.prod.yml": "eb674ac29b04a46a12e345a25e341cef341b0a5b2628067d565a149fde64f735",
+          ".env.schema": "993c0eea9dd393ab338ceb3848c705c25851dabb97c5f98510596ced70149173"
+        }
+      }
     }
   }
 }

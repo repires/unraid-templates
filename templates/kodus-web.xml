@@ -41,6 +41,7 @@ First run: open the dashboard, create the first account, then connect your model
   </Data>
   <Environment>
     <Variable><Value>production</Value><Name>NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>UTC</Value><Name>TZ</Name><Mode/></Variable>
     <Variable><Value>self-hosted</Value><Name>WEB_NODE_ENV</Name><Mode/></Variable>
     <Variable><Value>https://kodus.local.repires.com</Value><Name>NEXTAUTH_URL</Name><Mode/></Variable>
     <Variable><Value></Value><Name>NEXTAUTH_SECRET</Name><Mode/></Variable>
@@ -55,6 +56,7 @@ First run: open the dashboard, create the first account, then connect your model
     <Variable><Value></Value><Name>WEB_GITHUB_INSTALL_URL</Name><Mode/></Variable>
   </Environment>
   <Labels/>
+  <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="Must be a valid IANA zone; empty TZ breaks date handling." Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
   <Config Name="WebUI port" Target="3000" Default="3000" Mode="tcp" Description="Host port for the Kodus dashboard. Put it behind an HTTPS reverse proxy." Type="Port" Display="always" Required="true" Mask="false">3000</Config>
   <Config Name="Public web URL" Target="NEXTAUTH_URL" Default="https://kodus.local.repires.com" Mode="" Description="Public HTTPS URL of this dashboard, e.g. https://kodus.example.com. Must match Web frontend URL in the other app containers." Type="Variable" Display="always" Required="true" Mask="false">https://kodus.local.repires.com</Config>
   <Config Name="NextAuth secret" Target="NEXTAUTH_SECRET" Default="" Mode="" Description="openssl rand -base64 32. Mirror it into Web NextAuth secret." Type="Variable" Display="always" Required="true" Mask="true"></Config>

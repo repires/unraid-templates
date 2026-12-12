@@ -34,6 +34,7 @@ Keep every shared secret and URL identical in kodus-api, kodus-worker, kodus-web
   <Environment>
     <Variable><Value>production</Value><Name>ENV</Name><Mode/></Variable>
     <Variable><Value>production</Value><Name>NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>UTC</Value><Name>TZ</Name><Mode/></Variable>
     <Variable><Value>production</Value><Name>API_NODE_ENV</Name><Mode/></Variable>
     <Variable><Value>false</Value><Name>API_CLOUD_MODE</Name><Mode/></Variable>
     <Variable><Value>development</Value><Name>API_DATABASE_ENV</Name><Mode/></Variable>
@@ -102,6 +103,7 @@ Keep every shared secret and URL identical in kodus-api, kodus-worker, kodus-web
   <Config Name="Worker role" Target="WORKER_ROLE" Default="code-review" Mode="" Description="Required. code-review is the main review worker; analytics is a separate Enterprise worker." Type="Variable" Display="always" Required="true" Mask="false">code-review</Config>
   <Config Name="Component type" Target="COMPONENT_TYPE" Default="worker" Mode="" Description="Service role marker." Type="Variable" Display="advanced" Required="false" Mask="false">worker</Config>
   <Config Name="Node environment" Target="NODE_ENV" Default="production" Mode="" Description="Production mode." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
+  <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="Must be a valid IANA zone. An empty TZ makes luxon produce an invalid local date and every cron fails bootstrap with 'You specified an invalid date'." Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
   <Config Name="API node environment" Target="API_NODE_ENV" Default="production" Mode="" Description="Kodus runtime environment selector." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
   <Config Name="Database environment" Target="API_DATABASE_ENV" Default="development" Mode="" Description="Database environment selector (installer default)." Type="Variable" Display="advanced" Required="false" Mask="false">development</Config>
   <Config Name="Disable DB SSL" Target="API_DATABASE_DISABLE_SSL" Default="true" Mode="" Description="Local bundled databases have no TLS. Set false only for external TLS databases." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>

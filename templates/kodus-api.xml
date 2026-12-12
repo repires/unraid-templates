@@ -44,6 +44,7 @@ GitHub: create a GitHub App (permissions and events in the Kodus docs, GitHub Ap
   <Environment>
     <Variable><Value>production</Value><Name>ENV</Name><Mode/></Variable>
     <Variable><Value>production</Value><Name>NODE_ENV</Name><Mode/></Variable>
+    <Variable><Value>UTC</Value><Name>TZ</Name><Mode/></Variable>
     <Variable><Value>production</Value><Name>API_NODE_ENV</Name><Mode/></Variable>
     <Variable><Value>false</Value><Name>API_CLOUD_MODE</Name><Mode/></Variable>
     <Variable><Value>development</Value><Name>API_DATABASE_ENV</Name><Mode/></Variable>
@@ -121,6 +122,7 @@ GitHub: create a GitHub App (permissions and events in the Kodus docs, GitHub Ap
   <Config Name="Public API URL" Target="API_URL" Default="https://kodus-api.local.repires.com" Mode="" Description="Browser-reachable public API URL. Only required for SSO; keep the default otherwise." Type="Variable" Display="advanced" Required="false" Mask="false">https://kodus-api.local.repires.com</Config>
   <Config Name="NextAuth URL" Target="NEXTAUTH_URL" Default="https://kodus.local.repires.com" Mode="" Description="Public URL of the web dashboard (same as Web frontend URL)." Type="Variable" Display="advanced" Required="false" Mask="false">https://kodus.local.repires.com</Config>
   <Config Name="Node environment" Target="NODE_ENV" Default="production" Mode="" Description="Production mode." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
+  <Config Name="Timezone" Target="TZ" Default="UTC" Mode="" Description="Must be a valid IANA zone. An empty TZ makes luxon produce an invalid local date and every cron fails bootstrap with 'You specified an invalid date'." Type="Variable" Display="advanced" Required="false" Mask="false">UTC</Config>
   <Config Name="API node environment" Target="API_NODE_ENV" Default="production" Mode="" Description="Kodus runtime environment selector." Type="Variable" Display="advanced" Required="false" Mask="false">production</Config>
   <Config Name="Database environment" Target="API_DATABASE_ENV" Default="development" Mode="" Description="Database environment selector (installer default)." Type="Variable" Display="advanced" Required="false" Mask="false">development</Config>
   <Config Name="Disable DB SSL" Target="API_DATABASE_DISABLE_SSL" Default="true" Mode="" Description="Local bundled databases have no TLS. Set false only for external TLS databases." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>

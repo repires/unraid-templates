@@ -91,6 +91,18 @@ Point your GitHub App webhook at a public HTTPS URL routed to this container's p
     <Variable><Value></Value><Name>API_GITHUB_PRIVATE_KEY</Name><Mode/></Variable>
     <Variable><Value></Value><Name>WEB_GITHUB_INSTALL_URL</Name><Mode/></Variable>
     <Variable><Value>https://kodus-webhooks.repires.com/github/webhook</Value><Name>API_GITHUB_CODE_MANAGEMENT_WEBHOOK</Name><Mode/></Variable>
+    <Variable><Value>0 0 * * *</Value><Name>API_CRON_SYNC_CODE_REVIEW_REACTIONS</Name><Mode/></Variable>
+    <Variable><Value>0 0 * * 6</Value><Name>API_CRON_KODY_LEARNING</Name><Mode/></Variable>
+    <Variable><Value>*/2 * * * *</Value><Name>API_CRON_CHECK_IF_PR_SHOULD_BE_APPROVED</Name><Mode/></Variable>
+    <Variable><Value>0 9 1 * *</Value><Name>API_CRON_ORG_REPORT</Name><Mode/></Variable>
+    <Variable><Value>0 9 1,16 * *</Value><Name>API_CRON_REPO_REPORT</Name><Mode/></Variable>
+    <Variable><Value>0 6 * * *</Value><Name>API_CRON_KODY_RULES_AUTO_PAUSE</Name><Mode/></Variable>
+    <Variable><Value>0 9 * * 1</Value><Name>API_CRON_KODY_RULES_AUTO_PAUSE_DIGEST</Name><Mode/></Variable>
+    <Variable><Value>0 * * * *</Value><Name>API_CRON_SPEND_LIMIT_ALERT</Name><Mode/></Variable>
+    <Variable><Value>0 */15 * * * *</Value><Name>API_CRON_CLASSIFY_ORPHANED_SESSIONS</Name><Mode/></Variable>
+    <Variable><Value>*/30 * * * *</Value><Name>API_CRON_STALE_REVIEW_WATCHDOG</Name><Mode/></Variable>
+    <Variable><Value>0 4 * * *</Value><Name>API_CRON_PRUNE_LICENSE_SEATS</Name><Mode/></Variable>
+    <Variable><Value>*/10 * * * *</Value><Name>API_CRON_SYNC_ALL_REPOSITORIES</Name><Mode/></Variable>
     <Variable><Value>webhook</Value><Name>COMPONENT_TYPE</Name><Mode/></Variable>
     <Variable><Value>3332</Value><Name>API_WEBHOOKS_PORT</Name><Mode/></Variable>
   </Environment>
@@ -146,6 +158,18 @@ Point your GitHub App webhook at a public HTTPS URL routed to this container's p
   <Config Name="GitHub App private key" Target="API_GITHUB_PRIVATE_KEY" Default="" Mode="" Description="PEM private key from the GitHub App, on one line with \n between lines." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
   <Config Name="GitHub install URL" Target="WEB_GITHUB_INSTALL_URL" Default="" Mode="" Description="https://github.com/apps/&lt;your-app-slug&gt;/installations/new" Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
   <Config Name="GitHub webhook URL" Target="API_GITHUB_CODE_MANAGEMENT_WEBHOOK" Default="https://kodus-webhooks.repires.com/github/webhook" Mode="" Description="Public HTTPS URL that reaches kodus-webhooks /github/webhook. GitHub servers must be able to reach it; a LAN-only URL never delivers." Type="Variable" Display="always" Required="true" Mask="false">https://kodus-webhooks.repires.com/github/webhook</Config>
+  <Config Name="Cron: sync review reactions" Target="API_CRON_SYNC_CODE_REVIEW_REACTIONS" Default="0 0 * * *" Mode="" Description="Required (no code fallback; the API crash-loops without it). Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 0 * * *</Config>
+  <Config Name="Cron: Kody learning" Target="API_CRON_KODY_LEARNING" Default="0 0 * * 6" Mode="" Description="Required (no code fallback). Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 0 * * 6</Config>
+  <Config Name="Cron: PR approval check" Target="API_CRON_CHECK_IF_PR_SHOULD_BE_APPROVED" Default="*/2 * * * *" Mode="" Description="Required (no code fallback). Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">*/2 * * * *</Config>
+  <Config Name="Cron: org report" Target="API_CRON_ORG_REPORT" Default="0 9 1 * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 9 1 * *</Config>
+  <Config Name="Cron: repo report" Target="API_CRON_REPO_REPORT" Default="0 9 1,16 * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 9 1,16 * *</Config>
+  <Config Name="Cron: Kody rules auto-pause" Target="API_CRON_KODY_RULES_AUTO_PAUSE" Default="0 6 * * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 6 * * *</Config>
+  <Config Name="Cron: Kody rules auto-pause digest" Target="API_CRON_KODY_RULES_AUTO_PAUSE_DIGEST" Default="0 9 * * 1" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 9 * * 1</Config>
+  <Config Name="Cron: spend-limit alert" Target="API_CRON_SPEND_LIMIT_ALERT" Default="0 * * * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 * * * *</Config>
+  <Config Name="Cron: classify orphaned sessions" Target="API_CRON_CLASSIFY_ORPHANED_SESSIONS" Default="0 */15 * * * *" Mode="" Description="Installer default (6-field with seconds)." Type="Variable" Display="advanced" Required="false" Mask="false">0 */15 * * * *</Config>
+  <Config Name="Cron: stale review watchdog" Target="API_CRON_STALE_REVIEW_WATCHDOG" Default="*/30 * * * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">*/30 * * * *</Config>
+  <Config Name="Cron: prune license seats" Target="API_CRON_PRUNE_LICENSE_SEATS" Default="0 4 * * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">0 4 * * *</Config>
+  <Config Name="Cron: sync all repositories" Target="API_CRON_SYNC_ALL_REPOSITORIES" Default="*/10 * * * *" Mode="" Description="Installer default." Type="Variable" Display="advanced" Required="false" Mask="false">*/10 * * * *</Config>
   <Config Name="Sandbox provider" Target="SANDBOX_PROVIDER" Default="local" Mode="" Description="local parses repositories inside the worker container. e2b needs API_E2B_KEY (not set here)." Type="Variable" Display="advanced" Required="false" Mask="false">local</Config>
   <Config Name="Anonymous telemetry" Target="KODUS_TELEMETRY_DISABLED" Default="false" Mode="" Description="true disables the daily anonymous heartbeat (aggregated counters only, no code)." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
 </Container>
